@@ -1,7 +1,4 @@
-pymongo
-pandas
-numpy
-matplotlib.pyplot
-sklearn.feature_extraction.text
-sklearn.metrics.pairwise
 streamlit
+pymongo[srv]
+pandas
+scikit-learn
