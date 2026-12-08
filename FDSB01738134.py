@@ -40,17 +40,17 @@ knn.fit(feature_vectors)
 
 #model training 80:20 rule, uses 80% for training 
 rng = np.random.RandomState(42)
-test_idx = rng.choice(len(df), size=int(0.2 * len(df)), replace=False)
-train_idx = np.setdiff1d(np.arange(len(df)), test_idx)
+test = rng.choice(len(df), size=int(0.2 * len(df)), replace=False)
+train = np.setdiff1d(np.arange(len(df)), test_idx)
 
 
 eval_vectorizer = TfidfVectorizer()                                  
-train_vecs = eval_vectorizer.fit_transform(profile.iloc[train_idx])
-test_vecs = eval_vectorizer.transform(profile.iloc[test_idx])
+trainvectors = eval_vectorizer.fit_transform(profile.iloc[train])
+testvectors = eval_vectorizer.transform(profile.iloc[test])
 
-eval_knn = NearestNeighbors(n_neighbors=5, metric="cosine", algorithm="brute")
-eval_knn.fit(train_vecs)
-_, neighbour_rows = eval_knn.kneighbors(test_vecs)
+evalknn = NearestNeighbors(n_neighbors=5, metric="cosine", algorithm="brute")
+evalknn.fit(trainvectors)
+_, neighbour_rows = evaluateknn.kneighbors(testvectors)
 
 
 
