@@ -60,22 +60,6 @@ accuracy = accuracy_score(actual, predicted)
 # baseline: accuracy if the model always guessed the most common training genre
 most_common = pd.Series(labels[train]).mode()[0]
 baseline = (actual == most_common).mean()
-    # draw the confusion matrix as a heatmap with the counts written in each cell
-    fig_cm, ax_cm = plt.subplots(figsize=(7, 6))
-    ax_cm.imshow(cm, cmap="Blues")
-    ax_cm.set_xticks(range(len(class_names)))
-    ax_cm.set_yticks(range(len(class_names)))
-    ax_cm.set_xticklabels(class_names, rotation=45, ha="right")
-    ax_cm.set_yticklabels(class_names)
-    ax_cm.set_xlabel("Predicted genre")
-    ax_cm.set_ylabel("Actual genre")
-    ax_cm.set_title("Confusion matrix")
-    for r in range(len(class_names)):
-        for c in range(len(class_names)):
-            ax_cm.text(c, r, cm[r, c], ha="center", va="center",
-                       color="white" if cm[r, c] > cm.max() / 2 else "black")
-    fig_cm.tight_layout()
-    st.pyplot(fig_cm)
 # Displays text telling the user to choose an option
 st.write("Please choose one of the below options: ")
 choice = st.radio("Please Choose an option: ", ["Search Through Established Database", "Enter New Movie"], horizontal=True)
