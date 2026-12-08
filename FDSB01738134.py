@@ -50,7 +50,7 @@ testvectors = eval_vectorizer.transform(profile.iloc[test])
 
 evalknn = NearestNeighbors(n_neighbors=5, metric="cosine", algorithm="brute")
 evalknn.fit(trainvectors)
-_, neighbour_rows = evaluateknn.kneighbors(testvectors)
+_, neighbour_rows = evalknn.kneighbors(testvectors)
 
 
 
