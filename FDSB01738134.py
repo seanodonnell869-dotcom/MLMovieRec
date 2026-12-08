@@ -41,7 +41,7 @@ knn.fit(feature_vectors)
 #model training 80:20 rule, uses 80% for training 
 rng = np.random.RandomState(42)
 test = rng.choice(len(df), size=int(0.2 * len(df)), replace=False)
-train = np.setdiff1d(np.arange(len(df)), test_idx)
+train = np.setdiff1d(np.arange(len(df)), test)
 
 
 eval_vectorizer = TfidfVectorizer()                                  
