@@ -14,7 +14,7 @@ import streamlit as st
 
 
 # Creates a Title for GUI
-st.title("Movie Recommender Based on 500 movies (KNN Machine Learning)")
+st.title("Movie Recommender Based on 500 movies")
 
 
 #connects to Database and intakes required data
